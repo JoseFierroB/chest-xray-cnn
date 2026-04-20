@@ -1,9 +1,8 @@
-# Chest X-Ray Medical Image Classification using Deep Learning
+# Clasificación de Radiografías de Tórax con Deep Learning (Proyecto Universitario)
 
-This repository contains the full workflow and implementation of a Convolutional Neural Network (CNN) designed to automatically classify chest X-ray images, detecting the presence of pleural effusion.
+Este repositorio nace como parte de la PEC 2 (Prueba de Evaluación Continua) del curso de Machine Learning del **Máster en Bioinformática y Bioestadística de la UB-UOC**. 
 
-## 🎯 Project Objective
-The primary goal of this project is to build an automated diagnostic tool that distinguishes between healthy patients and those suffering from pleural effusion. Given the critical nature of medical diagnosis, the models are meticulously audited not just for raw accuracy, but for **clinical sensitivity** to minimize False Negatives (undiagnosed sick patients).
+Su propósito inicial fue implementar una Red Neuronal Convolucional (CNN) para detectar la presencia de derrame pleural en radiografías. Sin embargo, este repositorio se ha estructurado como un **proyecto vivo** (living repository). El objetivo es utilizar este trabajo universitario como base para profundizar conocimientos, explorar nuevas prácticas de MLOps y realizar nuevos análisis y experimentaciones a medida que pase el tiempo.
 
 ## 📊 Dataset
 *   **Source:** A subset of 700 images derived from the public *NIH ChestXray14* dataset.
@@ -26,17 +25,31 @@ By shifting the decision threshold to **$0.30$**, the model demonstrated remarka
 ![Confusion Matrices](fig3_matrices_confusion.png)
 ![ROC Curves](fig2_curvas_roc.png)
 
-## 📁 Repository Structure
-*   `PEC2_Notebook_Final.ipynb`: The fully reproducible Jupyter Notebook containing data loading, preprocessing, model training, evaluation, and clinical threshold sweeping. It supports dynamic pathing for Google Colab and Local environments.
+## 📁 Repository Structure (Portfolio Edition)
+*   `app.py`: **[NEW]** Interactive web application using Streamlit to demonstrate real-time inference on new X-ray images.
+*   `main.py`: **[NEW]** Entry point to execute the complete end-to-end training and evaluation pipeline cleanly.
+*   `src/`: **[NEW]** Modularized Python package containing `data.py`, `model.py`, `train.py`, and `evaluate.py`. This structure adheres to MLOps best practices.
+*   `PEC2_Notebook_Final.ipynb`: The original, fully reproducible Jupyter Notebook detailing the entire research process.
 *   `PEC2_articulo_ML_jose_fierro.pdf`: The formal IEEE-format academic paper detailing the mathematical and empirical justification of the models.
-*   `analisis_umbrales.py`: An independent Python script used for rapid forensic threshold analysis.
+*   `requirements.txt`: Standardized dependency file for easy environment recreation.
 
 ## 🚀 How to Run
-To run the notebook locally:
+
+### 1. Interactive Web App (Streamlit)
+To see the model in action without running training code:
 1. Clone this repository.
-2. Ensure you have the dataset folder named `rxtorax` in the root directory.
-3. Install dependencies: `pip install numpy matplotlib opencv-python torch keras scikit-learn`
-4. Execute `PEC2_Notebook_Final.ipynb`.
+2. Install dependencies: `pip install -r requirements.txt`
+3. Run the application: `streamlit run app.py`
+4. Upload any chest X-ray image in the browser to get an instant clinical prediction.
+
+*(Note: If the `modelo_cnn_avanzado.keras` weights file is missing, you must run the training pipeline first).*
+
+### 2. Full Training Pipeline
+To retrain the models from scratch:
+1. Ensure you have the dataset folder named `rxtorax` accessible.
+2. Install dependencies: `pip install -r requirements.txt`
+3. Execute the modular script: `python main.py`
+   *Alternatively, you can run `PEC2_Notebook_Final.ipynb` in Jupyter/Colab for a more visual step-by-step experience.*
 
 ---
 *Created by José Fierro as part of the Master's curriculum.*
